@@ -631,7 +631,7 @@
 
           <div class="free-form-card" id="presente-de-natal">
             <h3>🎁 Baixe seu presente de Natal</h3>
-            <p class="form-intro">Seu presente é o livro gratuito <strong>“Esperando o Papai Noel”</strong>. Preencha seu <strong>nome</strong> e seu <strong>WhatsApp</strong> para liberar o download na hora. Ao enviar, abrimos o seu WhatsApp com a mensagem pronta para o Vinicyus — é só apertar enviar por lá. <strong>O botão de download aparece aqui na tela</strong>, sem depender de resposta.</p>
+            <p class="form-intro">Seu presente é o livro gratuito <strong>“Esperando o Papai Noel”</strong>. Preencha seu <strong>nome</strong> e seu <strong>WhatsApp</strong> para liberar o download na hora. Ao enviar, <strong>o botão de download aparece aqui na tela na hora</strong>. Depois de baixar, toque no botão do WhatsApp para enviar seu contato ao Vinicyus.</p>
             <form id="form-livro-gratuito" novalidate>
               <div class="field">
                 <label for="livro-nome">Seu nome</label>
@@ -650,13 +650,13 @@
 
             <div class="download-box" id="livro-download" hidden aria-live="polite">
               <h4>Pronto, <span id="livro-nome-liberado"></span>! Seu livro está liberado.</h4>
-              <p>Toque no botão abaixo para baixar o PDF de 61 páginas agora. E não esqueça de apertar enviar na conversa do WhatsApp que abrimos para você.</p>
+              <p>Toque no botão abaixo para baixar o PDF de 61 páginas agora. Depois, toque no botão verde para enviar seu contato ao Vinicyus pelo WhatsApp.</p>
               <a class="btn" id="botao-baixar-livro" href="https://drive.google.com/uc?id=1YnD_hQCny5whELtW1C3I_LXI3K10M5yL&amp;export=download" target="_blank" rel="noopener">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
                 Baixar o PDF agora
               </a>
               <br>
-              <a class="wa-fallback" id="livro-wa-fallback" href="https://wa.me/34672996975" target="_blank" rel="noopener">O WhatsApp não abriu? Toque aqui para enviar seu contato</a>
+              <a class="wa-fallback" id="livro-wa-fallback" href="https://wa.me/34672996975" target="_blank" rel="noopener">Enviar meu contato ao Vinicyus pelo WhatsApp</a>
             </div>
           </div>
         </div>
@@ -1029,7 +1029,7 @@
       link.addEventListener('click', function (event) {
         event.preventDefault();
         try { history.replaceState(null, '', '#presente-de-natal'); } catch (e) {}
-        presenteForm.scrollIntoView({ behavior: reduzirMovimento ? 'auto' : 'smooth', block: 'start' });
+        presenteForm.scrollIntoView({ behavior: 'auto', block: 'start' });
         window.setTimeout(function () {
           try { nomeCampo.focus({ preventScroll: true }); } catch (e) { nomeCampo.focus(); }
         }, reduzirMovimento ? 60 : 650);
@@ -1060,6 +1060,14 @@
     return !invalido;
   }
 
+  try {
+    var jaLiberado = localStorage.getItem('livro-liberado');
+    if (jaLiberado) { nomeLiberado.textContent = jaLiberado; downloadBox.hidden = false; form.hidden = true; }
+  } catch (e) {}
+  if (location.hash === '#presente-de-natal') {
+    var alvo = document.getElementById('presente-de-natal');
+    if (alvo) { alvo.scrollIntoView({ behavior: 'auto', block: 'start' }); }
+  }
   nomeInput.addEventListener('input', function () { marcarErro(nomeInput, erroNome, false); });
   whatsInput.addEventListener('input', function () { marcarErro(whatsInput, erroWhats, false); });
 
@@ -1085,8 +1093,9 @@
     var waUrl = 'https://wa.me/34672996975?text=' + encodeURIComponent(mensagem);
     waFallback.href = waUrl;
 
-    downloadBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    window.open(waUrl, '_blank', 'noopener');
+    try { localStorage.setItem('livro-liberado', primeiroNome); } catch (e) {}
+    form.hidden = true;
+    downloadBox.scrollIntoView({ behavior: 'auto', block: 'center' });
   });
 })();
 </script>
