@@ -1094,6 +1094,13 @@
     waFallback.href = waUrl;
 
     try { localStorage.setItem('livro-liberado', primeiroNome); } catch (e) {}
+    try {
+      var dados = new URLSearchParams();
+      dados.append('entry.108265699', nome);
+      dados.append('entry.2034599970', whatsapp);
+      dados.append('entry.910553022', document.referrer || 'pagina');
+      fetch('https://docs.google.com/forms/d/e/1FAIpQLSfuuju0sU4sPBk0Jpp6Z23stCMynj8YGyUYTUjdDAxKc5WrWg/formResponse', { method: 'POST', mode: 'no-cors', body: dados });
+    } catch (e) {}
     form.hidden = true;
     downloadBox.scrollIntoView({ behavior: 'auto', block: 'center' });
   });
